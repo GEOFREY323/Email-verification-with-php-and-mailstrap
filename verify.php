@@ -18,7 +18,7 @@ if ($token === '') {
     } elseif (strtotime($user['token_expires_at']) < time()) {
         $message = 'This verification link has expired. Please request a new one.';
     } else {
-        $stmt = $pdo->prepare('UPDATE usersSET is_verified = 1, verification_token = NULL, token_expires_at = NULWHERE id = ?');
+        $stmt = $pdo->prepare('UPDATE users SET is_verified = 1, verification_token = NULL, token_expires_at = NULL WHERE id = ?');
         $stmt->execute([$user['id']]);
         $isValid = true;
         $message = 'Your account has been verified! You can now log in.';

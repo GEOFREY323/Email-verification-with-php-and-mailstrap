@@ -52,6 +52,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <label>Password:
             <input type="password" name="password" required>
         </label><br>
+        <p><a href="forgot_password.php">Forgot password?</a></p>
 
         <button type="submit">Log In</button>
     </form>
